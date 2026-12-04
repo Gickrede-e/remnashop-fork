@@ -63,6 +63,7 @@ class CurrentUserResponse(ResponseModel):
     role: RoleName
     effective_permissions: list[Permission]
     password_change_required: bool
+    has_password: bool
     language: str
     email: Optional[str]
     telegram_id: Optional[int]
@@ -84,5 +85,9 @@ class CurrentUserResponse(ResponseModel):
 # /users/me and the cabinet's self-merge answer with the same body
 def to_current_user_response(user: UserDto) -> CurrentUserResponse:
     return CurrentUserResponse.model_validate(
-        {**dict(user), "effective_permissions": effective_permission_names(user)}
+        {
+            **dict(user),
+            "effective_permissions": effective_permission_names(user),
+            "has_password": user.password_hash is not None,
+        }
     )

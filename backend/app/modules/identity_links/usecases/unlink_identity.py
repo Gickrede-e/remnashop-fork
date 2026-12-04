@@ -56,6 +56,8 @@ class UnlinkIdentityUseCase:
                 await self._user_repository.clear_telegram_id(fresh.id)
             elif kind is IdentityKind.EMAIL:
                 await self._user_repository.set_email(fresh.id, None)
+                # the cabinet password signs in by this address
+                await self._user_repository.clear_password(fresh.id)
             else:
                 await self._oauth_identity_repository.delete_by_user_and_provider(
                     fresh.id, OAuthProvider(kind.value)

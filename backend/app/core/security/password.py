@@ -15,6 +15,8 @@ PASSWORD_PATTERN: Final[re.Pattern[str]] = re.compile(
     rf"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{{{PASSWORD_MIN_LENGTH},}}$"
 )
 
+# a customer's cabinet password: length only, a composition rule would cost sign-ups
+CUSTOMER_PASSWORD_MIN_LENGTH: Final[int] = 8
 PASSWORD_MAX_LENGTH: Final[int] = 1024
 # A well-formed but unusable hash (hash_password()'s "<32-hex salt>:<128-hex
 # digest>" shape), checked for an unknown login so scrypt always runs and the

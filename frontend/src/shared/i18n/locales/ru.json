@@ -5012,6 +5012,7 @@
     "BOT_REQUIREMENTS_INCOMPLETE": "Укажите ссылку (и ID канала) для каждого включённого требования.",
     "CABINET_EMAIL_DISABLED": "Вход по почте отключён.",
     "CABINET_PASSWORD_DISABLED": "Вход по паролю отключён.",
+    "CABINET_PASSWORD_EMAIL_REQUIRED": "Сначала привяжите почту, затем задайте пароль.",
     "CABINET_TELEGRAM_DISABLED": "Вход через Telegram отключён.",
     "CANNOT_DELETE_SELF": "Нельзя удалить собственный аккаунт.",
     "CAPTCHA_FAILED": "Проверка капчи не пройдена. Попробуйте ещё раз.",

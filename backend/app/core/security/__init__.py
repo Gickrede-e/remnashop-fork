@@ -7,6 +7,7 @@ from app.core.security.jwt import (
     docs_token_session,
 )
 from app.core.security.password import (
+    CUSTOMER_PASSWORD_MIN_LENGTH,
     DUMMY_PASSWORD_HASH,
     PASSWORD_MAX_LENGTH,
     PASSWORD_MIN_LENGTH,
@@ -22,6 +23,7 @@ from app.core.security.session_token import (
 )
 
 __all__ = [
+    "CUSTOMER_PASSWORD_MIN_LENGTH",
     "DUMMY_PASSWORD_HASH",
     "PASSWORD_MAX_LENGTH",
     "PASSWORD_MIN_LENGTH",
