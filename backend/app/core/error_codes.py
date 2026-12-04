@@ -86,6 +86,7 @@ class ErrorCode(UpperStrEnum):
     BOT_PROXY_URL_INVALID = auto()
     BOT_REQUIREMENTS_INCOMPLETE = auto()
     CABINET_EMAIL_DISABLED = auto()
+    CABINET_PASSWORD_DISABLED = auto()
     CABINET_TELEGRAM_DISABLED = auto()
     CANNOT_DELETE_SELF = auto()
     CAPTCHA_FAILED = auto()

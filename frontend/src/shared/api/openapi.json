@@ -7716,6 +7716,7 @@
           "BOT_PROXY_URL_INVALID",
           "BOT_REQUIREMENTS_INCOMPLETE",
           "CABINET_EMAIL_DISABLED",
+          "CABINET_PASSWORD_DISABLED",
           "CABINET_TELEGRAM_DISABLED",
           "CANNOT_DELETE_SELF",
           "CAPTCHA_FAILED",
@@ -12250,6 +12251,50 @@
           "last_used_at"
         ],
         "title": "PasskeyResponse",
+        "type": "object"
+      },
+      "PasswordSignInRequest": {
+        "properties": {
+          "captcha_token": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha Token"
+          },
+          "email": {
+            "maxLength": 255,
+            "pattern": "^[^@\\s(),<>;:\"?]+@[^@\\s(),<>;:\"?]+$",
+            "title": "Email",
+            "type": "string"
+          },
+          "legal_locale": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "PasswordSignInRequest",
         "type": "object"
       },
       "PaymentCheckResponse": {

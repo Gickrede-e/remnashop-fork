@@ -4883,6 +4883,7 @@
     "BOT_COMMANDS_MISMATCH": "The command list is out of date — reload the page.",
     "BOT_REQUIREMENTS_INCOMPLETE": "Fill in the link (and the channel ID) for every enabled requirement.",
     "CABINET_EMAIL_DISABLED": "Email sign-in is turned off.",
+    "CABINET_PASSWORD_DISABLED": "Password sign-in is turned off.",
     "CABINET_TELEGRAM_DISABLED": "Telegram sign-in is turned off.",
     "CANNOT_DELETE_SELF": "You can’t delete your own account.",
     "CAPTCHA_FAILED": "The captcha check failed. Try again.",

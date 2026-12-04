@@ -15,6 +15,12 @@ PASSWORD_PATTERN: Final[re.Pattern[str]] = re.compile(
     rf"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{{{PASSWORD_MIN_LENGTH},}}$"
 )
 
+PASSWORD_MAX_LENGTH: Final[int] = 1024
+# A well-formed but unusable hash (hash_password()'s "<32-hex salt>:<128-hex
+# digest>" shape), checked for an unknown login so scrypt always runs and the
+# response time doesn't reveal which logins exist.
+DUMMY_PASSWORD_HASH: Final[str] = ("0" * 32) + ":" + ("0" * 128)
+
 _PASSWORD_ALPHABET: Final[str] = string.ascii_letters + string.digits
 _SCRYPT_N: Final[int] = 16384
 _SCRYPT_R: Final[int] = 8

@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 from app.core.constants import EMAIL_PATTERN
 from app.core.dto import ResponseModel
 from app.core.enums import CaptchaProvider, Locale, Role
+from app.core.security import PASSWORD_MAX_LENGTH
 from app.core.utils.validators import known_locale
 
 _WEB_SCHEMES: Final[frozenset[str]] = frozenset({"http", "https"})
@@ -86,6 +87,15 @@ class VerifyEmailCodeRequest(BaseModel):
     email: str = Field(max_length=255, pattern=EMAIL_PATTERN)
     code: str = Field(pattern=r"^\d{6}$")
     legal_locale: Optional[Locale] = None
+
+    _legal_locale = field_validator("legal_locale", mode="before")(known_locale)
+
+
+class PasswordSignInRequest(BaseModel):
+    email: str = Field(max_length=255, pattern=EMAIL_PATTERN)
+    password: str = Field(min_length=1, max_length=PASSWORD_MAX_LENGTH)
+    legal_locale: Optional[Locale] = None
+    captcha_token: Optional[str] = Field(None, max_length=4096)
 
     _legal_locale = field_validator("legal_locale", mode="before")(known_locale)
 
