@@ -6,20 +6,15 @@ from app.core.db.uow import UnitOfWork
 from app.core.error_codes import ErrorCode
 from app.core.exceptions import AuthenticationError
 from app.core.ports import EventPublisher
-from app.core.security import verify_password
+from app.core.security import DUMMY_PASSWORD_HASH, PASSWORD_MAX_LENGTH, verify_password
 from app.modules.auth.events import LoginFailedEvent, LoginSucceededEvent
 from app.modules.auth.session_issuer import IssuedSession, SessionIssuer
 from app.modules.settings import SettingsRepository
 from app.modules.users import UserDto, UserRepository
 
-# A well-formed but unusable hash (hash_password()'s "<32-hex salt>:<128-hex
-# digest>" shape), checked for an unknown login so scrypt always runs and the
-# response time doesn't reveal which logins exist.
-_DUMMY_PASSWORD_HASH: Final[str] = ("0" * 32) + ":" + ("0" * 128)
 # Same bounds bootstrap enforces on a login. A value outside them can't belong
 # to any account, and would otherwise reach the audit payload and the log raw.
 _LOGIN_MAX_LENGTH: Final[int] = 64
-_PASSWORD_MAX_LENGTH: Final[int] = 1024
 
 
 class LoginUseCase:
@@ -45,7 +40,7 @@ class LoginUseCase:
         if (
             len(login) > _LOGIN_MAX_LENGTH
             or not LOGIN_PATTERN.fullmatch(login)
-            or len(password) > _PASSWORD_MAX_LENGTH
+            or len(password) > PASSWORD_MAX_LENGTH
         ):
             raise AuthenticationError(
                 "Invalid login or password", code=ErrorCode.INVALID_CREDENTIALS
@@ -61,9 +56,7 @@ class LoginUseCase:
             user = await self._user_repository.find_by_login(login)
             password_pepper = self._config.crypt_key.get_secret_value()
 
-            stored_hash = (
-                user.password_hash if user and user.password_hash else _DUMMY_PASSWORD_HASH
-            )
+            stored_hash = user.password_hash if user and user.password_hash else DUMMY_PASSWORD_HASH
         password_is_valid = await verify_password(password, stored_hash, password_pepper)
 
         # one error for an unknown login, a wrong password and a blocked

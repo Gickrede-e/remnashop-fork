@@ -146,6 +146,8 @@ def merged_user_fields(
     telegram = winner(MergeConflictKey.TELEGRAM)
     email = winner(MergeConflictKey.EMAIL)
     login = winner(MergeConflictKey.LOGIN)
+    # a customer's password without a login is a cabinet one, which signs in by the email
+    password = login if staff_side is not None or login.login else email
     personal = winner(MergeConflictKey.PERSONAL_DISCOUNT)
     purchase = winner(MergeConflictKey.PURCHASE_DISCOUNT)
     return MergedUserDto(
@@ -154,8 +156,8 @@ def merged_user_fields(
         email=email.email,
         email_undeliverable_at=email.email_undeliverable_at,
         login=login.login,
-        password_hash=login.password_hash,
-        password_change_required=login.password_change_required,
+        password_hash=password.password_hash,
+        password_change_required=password.password_change_required,
         name=winner(MergeConflictKey.NAME).name,
         language=winner(MergeConflictKey.LANGUAGE).language,
         personal_discount=personal.personal_discount,

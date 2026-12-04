@@ -117,6 +117,17 @@ def test_undeliverable_mark_travels_with_email(side: str) -> None:
     assert (values.email, values.email_undeliverable_at) == expected
 
 
+@pytest.mark.parametrize("side", ["source", "target"])
+def test_cabinet_password_travels_with_email(side: str) -> None:
+    source = _user(id=1, email="a@x.io", password_hash="hash-a")
+    target = _user(id=2, email="b@x.io", password_hash="hash-b")
+
+    values = merged_user_fields(source, target, {"email": side})  # type: ignore[dict-item]
+
+    expected = ("a@x.io", "hash-a") if side == "source" else ("b@x.io", "hash-b")
+    assert (values.email, values.password_hash) == expected
+
+
 def test_merged_fields_take_staff_side_privileges() -> None:
     source = _user(id=1, role=Role.OWNER, ip_allowlist=["1.1.1.1"], login="own")
     target = _user(id=2, role=Role.USER, telegram_id=5)

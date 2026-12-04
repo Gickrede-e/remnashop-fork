@@ -5,7 +5,11 @@ from dishka.integrations.fastapi import inject
 from fastapi import APIRouter, Depends, Request, Response, status
 from fastapi.responses import JSONResponse
 
-from app.api.dependencies.public import get_cabinet_customer, get_cabinet_user
+from app.api.dependencies.public import (
+    get_cabinet_customer,
+    get_cabinet_user,
+    get_current_session_id,
+)
 from app.api.dependencies.rate_limit import FailureLimit, failure_rate_limit, rate_limit
 from app.api.errors import error_responses, status_for
 from app.core.config import AppConfig
@@ -34,6 +38,7 @@ from app.modules.identity_links.api.schemas import (
     LinkResultResponse,
     LinkTelegramSignInRequest,
     MergeRequest,
+    SetPasswordRequest,
 )
 from app.modules.identity_links.dto import IdentityKind
 from app.modules.identity_links.usecases import (
@@ -43,6 +48,7 @@ from app.modules.identity_links.usecases import (
     OAuthLinkCallbackUseCase,
     RequestLinkEmailCodeUseCase,
     RequestTelegramLinkUseCase,
+    SetPasswordUseCase,
     TelegramLinkSignInUseCase,
     UnlinkIdentityUseCase,
     VerifyLinkEmailCodeUseCase,
@@ -89,6 +95,23 @@ async def unlink_identity(
     user: UserDto = Depends(get_cabinet_user),
 ) -> None:
     await use_case.execute(user, kind, resolve_client_ip(request))
+
+
+@router.put(
+    "/password",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(rate_limit(key="cabinet_set_password", limit=5, window_seconds=TIME_1M))],
+    responses=error_responses(400, 403),
+)
+@inject
+async def set_password(
+    body: SetPasswordRequest,
+    request: Request,
+    use_case: FromDishka[SetPasswordUseCase],
+    user: UserDto = Depends(get_cabinet_customer),
+    session_id: int = Depends(get_current_session_id),
+) -> None:
+    await use_case.execute(user, body.new_password, session_id, resolve_client_ip(request))
 
 
 @router.post(

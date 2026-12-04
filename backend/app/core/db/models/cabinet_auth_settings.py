@@ -22,6 +22,8 @@ class CabinetAuthSettings(BaseSql, TimestampMixin):
     google_enabled: Mapped[bool] = mapped_column(default=False, server_default="false")
     yandex_enabled: Mapped[bool] = mapped_column(default=False, server_default="false")
     email_enabled: Mapped[bool] = mapped_column(default=False, server_default="false")
+    # email + a password the customer set in the cabinet; never creates an account
+    password_enabled: Mapped[bool] = mapped_column(default=False, server_default="false")
     restrict_email_domains: Mapped[bool] = mapped_column(default=True, server_default="true")
     allowed_email_domains: Mapped[list[str]] = mapped_column(
         JSONB, default=lambda: list(DEFAULT_ALLOWED_EMAIL_DOMAINS), server_default="[]"

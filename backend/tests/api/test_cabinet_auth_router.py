@@ -89,6 +89,7 @@ async def test_methods_is_public_and_lowercases_providers(
         "telegram_webapp": False,
         "telegram_deeplink": False,
         "email": False,
+        "password": False,
         "oauth": [],
         "allowed_email_domains": list(DEFAULT_ALLOWED_EMAIL_DOMAINS),
         "captcha": None,
@@ -121,6 +122,23 @@ async def test_methods_is_public_and_lowercases_providers(
     )
     assert rejected.status_code == 400
     assert rejected.json()["code"] == "EMAIL_NOT_CONFIGURED"
+
+
+async def test_password_switch_reaches_the_sign_in_methods(
+    client: httpx.AsyncClient,
+    user_repository: UserRepository,
+    session_repository: SessionRepository,
+    uow: UnitOfWork,
+    config: AppConfig,
+) -> None:
+    headers = await _owner_headers(user_repository, session_repository, uow, config)
+
+    patched = await client.patch(
+        f"{API_V1}/settings/cabinet-auth", json={"password_enabled": True}, headers=headers
+    )
+
+    assert patched.json()["password_enabled"] is True
+    assert (await client.get(f"{API_V1}/auth/methods")).json()["password"] is True
 
 
 async def test_captcha_secret_is_write_only(
