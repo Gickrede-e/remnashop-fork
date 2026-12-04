@@ -2026,13 +2026,15 @@
       "telegramMiniAppHint": "The cabinet inside Telegram, signs in automatically",
       "telegramDeeplinkHint": "Telegram button on the browser sign-in page",
       "emailHint": "Sign-in code by email, needs SMTP configured below",
+      "passwordHint": "Email and a password the customer sets in the cabinet",
       "methods": {
         "telegramMiniApp": "Telegram Mini App",
         "telegramDeeplink": "Sign-in via the bot",
         "telegramOAuth": "Telegram OAuth",
         "google": "Google",
         "yandex": "Yandex",
-        "email": "Email code"
+        "email": "Email code",
+        "password": "Password"
       },
       "captcha": {
         "title": "Captcha on email sign-in",
@@ -2185,6 +2187,23 @@
             {
               "title": "Domain restriction",
               "body": "To keep out disposable mailboxes, enable “Only allowed email domains”: new email sign-ups are accepted only from domains on the list."
+            }
+          ]
+        },
+        "password": {
+          "title": "Sign-in with a password",
+          "sections": [
+            {
+              "title": "How it works",
+              "body": "A customer who is already signed in and has a confirmed email sets a password in the cabinet. After that the sign-in page accepts the email and the password. A password never creates an account."
+            },
+            {
+              "title": "Forgotten password",
+              "body": "The customer signs in another way (an email code, Telegram, Google, Yandex) and sets a new password. Keep at least one of those methods on, or a customer who forgets the password can’t get back in."
+            },
+            {
+              "title": "Protection",
+              "body": "After 20 wrong passwords in a day, password sign-in for that address is closed until the next day; the other methods keep working. With the captcha on, it is checked here too. Staff accounts can’t sign in to the cabinet with a password."
             }
           ]
         }
@@ -4883,6 +4902,8 @@
     "BOT_COMMANDS_MISMATCH": "The command list is out of date — reload the page.",
     "BOT_REQUIREMENTS_INCOMPLETE": "Fill in the link (and the channel ID) for every enabled requirement.",
     "CABINET_EMAIL_DISABLED": "Email sign-in is turned off.",
+    "CABINET_PASSWORD_DISABLED": "Password sign-in is turned off.",
+    "CABINET_PASSWORD_EMAIL_REQUIRED": "Link an email before setting a password.",
     "CABINET_TELEGRAM_DISABLED": "Telegram sign-in is turned off.",
     "CANNOT_DELETE_SELF": "You can’t delete your own account.",
     "CAPTCHA_FAILED": "The captcha check failed. Try again.",

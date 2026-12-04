@@ -1,4 +1,4 @@
-import { Bot, DoorOpen, Mail, ShieldCheck, Smartphone } from "lucide-react";
+import { Bot, DoorOpen, KeyRound, Mail, ShieldCheck, Smartphone } from "lucide-react";
 import { useEffect, useState, type ComponentType, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -40,7 +40,8 @@ type MethodKey =
   | "telegram_oauth_enabled"
   | "google_enabled"
   | "yandex_enabled"
-  | "email_enabled";
+  | "email_enabled"
+  | "password_enabled";
 
 type OAuthMethod = "telegram" | "google" | "yandex";
 
@@ -51,7 +52,10 @@ const METHODS: { key: MethodKey; label: Exclude<GuideMethod, "captcha">; icon: C
   { key: "telegram_enabled", label: "telegramMiniApp", icon: Smartphone },
   { key: "telegram_deeplink_enabled", label: "telegramDeeplink", icon: Bot },
   { key: "email_enabled", label: "email", icon: Mail },
+  { key: "password_enabled", label: "password", icon: KeyRound },
 ];
+// signed in by an email address: shown as one group with the captcha
+const EMAIL_GROUP: ReadonlySet<string> = new Set(["email", "password"]);
 
 // what the card's Save writes to cabinet settings: every switch and the captcha choice
 type Draft = Pick<CabinetAuthSettings, MethodKey | "restrict_email_domains" | "email_required" | "captcha_enabled" | "captcha_provider">;
@@ -274,6 +278,8 @@ export function CabinetAuthSettingsForm({ emailVersion }: { emailVersion: number
             t("settings.cabinetAuth.telegramMiniAppHint")
           ) : label === "telegramDeeplink" ? (
             t("settings.cabinetAuth.telegramDeeplinkHint")
+          ) : label === "password" ? (
+            t("settings.cabinetAuth.passwordHint")
           ) : (
             t("settings.cabinetAuth.emailHint")
           )
@@ -307,12 +313,12 @@ export function CabinetAuthSettingsForm({ emailVersion }: { emailVersion: number
           {state.kind === "ready" && draft && (
             <>
               <SectionRows>
-                {METHODS.filter((method) => method.label !== "email").map((method) => renderMethod(method, draft))}
+                {METHODS.filter((method) => !EMAIL_GROUP.has(method.label)).map((method) => renderMethod(method, draft))}
               </SectionRows>
 
               {/* the email sign-in and what guards it: one group */}
               <SectionRows divided>
-                {METHODS.filter((method) => method.label === "email").map((method) => renderMethod(method, draft))}
+                {METHODS.filter((method) => EMAIL_GROUP.has(method.label)).map((method) => renderMethod(method, draft))}
                 <ProviderRow
                   icon={ShieldCheck}
                   label={t("settings.cabinetAuth.captcha.title")}

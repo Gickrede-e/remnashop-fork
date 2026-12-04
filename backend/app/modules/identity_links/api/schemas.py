@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from app.core.constants import EMAIL_PATTERN
 from app.core.dto import ResponseModel
 from app.core.enums import Locale
+from app.core.security import CUSTOMER_PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH
 from app.modules.identity_links.dto import IdentityKind
 
 
@@ -16,6 +17,12 @@ class LinkEmailCodeRequest(BaseModel):
 class LinkEmailVerifyRequest(BaseModel):
     email: str = Field(max_length=255, pattern=EMAIL_PATTERN)
     code: str = Field(pattern=r"^\d{6}$")
+
+
+class SetPasswordRequest(BaseModel):
+    new_password: str = Field(
+        min_length=CUSTOMER_PASSWORD_MIN_LENGTH, max_length=PASSWORD_MAX_LENGTH
+    )
 
 
 class IdentityResponse(ResponseModel):

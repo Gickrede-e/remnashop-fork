@@ -4177,6 +4177,10 @@
             "title": "Is Captcha Configured",
             "type": "boolean"
           },
+          "password_enabled": {
+            "title": "Password Enabled",
+            "type": "boolean"
+          },
           "restrict_email_domains": {
             "title": "Restrict Email Domains",
             "type": "boolean"
@@ -4205,6 +4209,7 @@
           "google_enabled",
           "yandex_enabled",
           "email_enabled",
+          "password_enabled",
           "restrict_email_domains",
           "allowed_email_domains",
           "email_required",
@@ -4297,6 +4302,10 @@
             "title": "Oauth",
             "type": "array"
           },
+          "password": {
+            "title": "Password",
+            "type": "boolean"
+          },
           "telegram_deeplink": {
             "title": "Telegram Deeplink",
             "type": "boolean"
@@ -4310,6 +4319,7 @@
           "telegram_webapp",
           "telegram_deeplink",
           "email",
+          "password",
           "oauth",
           "allowed_email_domains",
           "captcha",
@@ -6136,6 +6146,10 @@
             ],
             "title": "Email"
           },
+          "has_password": {
+            "title": "Has Password",
+            "type": "boolean"
+          },
           "id": {
             "title": "Id",
             "type": "integer"
@@ -6219,6 +6233,7 @@
           "role",
           "effective_permissions",
           "password_change_required",
+          "has_password",
           "language",
           "email",
           "telegram_id",
@@ -7706,6 +7721,8 @@
           "BOT_PROXY_URL_INVALID",
           "BOT_REQUIREMENTS_INCOMPLETE",
           "CABINET_EMAIL_DISABLED",
+          "CABINET_PASSWORD_DISABLED",
+          "CABINET_PASSWORD_EMAIL_REQUIRED",
           "CABINET_TELEGRAM_DISABLED",
           "CANNOT_DELETE_SELF",
           "CAPTCHA_FAILED",
@@ -12240,6 +12257,50 @@
           "last_used_at"
         ],
         "title": "PasskeyResponse",
+        "type": "object"
+      },
+      "PasswordSignInRequest": {
+        "properties": {
+          "captcha_token": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha Token"
+          },
+          "email": {
+            "maxLength": 255,
+            "pattern": "^[^@\\s(),<>;:\"?]+@[^@\\s(),<>;:\"?]+$",
+            "title": "Email",
+            "type": "string"
+          },
+          "legal_locale": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "PasswordSignInRequest",
         "type": "object"
       },
       "PaymentCheckResponse": {
@@ -17732,6 +17793,21 @@
         "title": "SetMatrixPricesRequest",
         "type": "object"
       },
+      "SetPasswordRequest": {
+        "properties": {
+          "new_password": {
+            "maxLength": 1024,
+            "minLength": 8,
+            "title": "New Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_password"
+        ],
+        "title": "SetPasswordRequest",
+        "type": "object"
+      },
       "SetPlanDurationsRequest": {
         "properties": {
           "durations": {
@@ -20953,6 +21029,17 @@
               }
             ],
             "title": "Google Enabled"
+          },
+          "password_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password Enabled"
           },
           "restrict_email_domains": {
             "anyOf": [

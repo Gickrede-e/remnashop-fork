@@ -314,6 +314,7 @@ async def update_cabinet_auth_settings(
             google_enabled=payload.google_enabled,
             yandex_enabled=payload.yandex_enabled,
             email_enabled=payload.email_enabled,
+            password_enabled=payload.password_enabled,
             restrict_email_domains=payload.restrict_email_domains,
             allowed_email_domains=payload.allowed_email_domains,
             email_required=payload.email_required,

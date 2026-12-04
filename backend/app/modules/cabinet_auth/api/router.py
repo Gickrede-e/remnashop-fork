@@ -44,6 +44,7 @@ from app.modules.cabinet_auth.api.schemas import (
     OAuthAuthorizeResponse,
     OAuthCallbackRequest,
     OAuthSignInResponse,
+    PasswordSignInRequest,
     RequestEmailCodeRequest,
     TelegramWebAppLoginRequest,
     VerifyEmailCodeRequest,
@@ -60,6 +61,7 @@ from app.modules.cabinet_auth.usecases import (
     CabinetOAuthAuthorizeUseCase,
     CabinetOAuthCallbackUseCase,
     GetCabinetMethodsUseCase,
+    PasswordSignInUseCase,
     RequestDeeplinkUseCase,
     RequestEmailCodeUseCase,
     TelegramWebAppLoginUseCase,
@@ -189,6 +191,32 @@ async def cabinet_email_verify(
         if error.code in EMAIL_VERIFY_FAILURES:
             await guard.record_failure()
         raise
+    set_audience_cookies(response, issued, config.secure_cookies, SessionAudience.CABINET)
+    return CabinetAuthResponse(access_token=issued.access_token, expires_in=TTL_15M)
+
+
+@router.post(
+    "/password",
+    response_model=CabinetAuthResponse,
+    dependencies=[Depends(rate_limit(key="cabinet_password", limit=10, window_seconds=TIME_1M))],
+    responses=error_responses(401, 403),
+)
+@inject
+async def cabinet_password_login(
+    body: PasswordSignInRequest,
+    request: Request,
+    response: Response,
+    use_case: FromDishka[PasswordSignInUseCase],
+    config: FromDishka[AppConfig],
+) -> CabinetAuthResponse:
+    _, issued = await use_case.execute(
+        body.email,
+        body.password,
+        resolve_client_ip(request),
+        request.headers.get("user-agent"),
+        body.legal_locale,
+        body.captcha_token,
+    )
     set_audience_cookies(response, issued, config.secure_cookies, SessionAudience.CABINET)
     return CabinetAuthResponse(access_token=issued.access_token, expires_in=TTL_15M)
 

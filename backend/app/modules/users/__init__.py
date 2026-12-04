@@ -16,6 +16,7 @@ from app.modules.users.dto import (
 )
 from app.modules.users.events import (
     CabinetUserRegisteredEvent,
+    PasswordChangedEvent,
     TelegramUserRegisteredEvent,
     UserDeletedEvent,
 )
@@ -60,6 +61,7 @@ __all__ = [
     "FirstTouchDto",
     "OAuthIdentityLookup",
     "PasskeyRevoker",
+    "PasswordChangedEvent",
     "PromocodeLiveness",
     "RegisterCabinetUserDto",
     "RegisterCabinetUserUseCase",

@@ -41,6 +41,7 @@ class GetCabinetMethodsUseCase:
             telegram_webapp=telegram,
             telegram_deeplink=deeplink,
             email=email_sign_in,
+            password=cabinet.password_enabled,
             oauth=providers,
             allowed_email_domains=(
                 cabinet.allowed_email_domains if cabinet.restrict_email_domains else None

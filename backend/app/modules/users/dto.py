@@ -17,6 +17,8 @@ class CabinetSignInMethod(UpperStrEnum):
     EMAIL = auto()
     GOOGLE = auto()
     YANDEX = auto()
+    # signs in only; an account is never created by it
+    PASSWORD = auto()
 
 
 class UserSort(StrEnum):
