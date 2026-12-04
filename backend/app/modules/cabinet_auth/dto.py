@@ -16,6 +16,7 @@ class CabinetMethodsDto:
     telegram_webapp: bool
     telegram_deeplink: bool
     email: bool
+    password: bool
     oauth: list[OAuthProvider]
     allowed_email_domains: Optional[list[str]]
     captcha: Optional[CaptchaWidgetDto] = None

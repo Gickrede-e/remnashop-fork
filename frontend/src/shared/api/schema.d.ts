@@ -1325,6 +1325,8 @@ export interface components {
             google_enabled: boolean;
             /** Is Captcha Configured */
             is_captcha_configured: boolean;
+            /** Password Enabled */
+            password_enabled: boolean;
             /** Restrict Email Domains */
             restrict_email_domains: boolean;
             /** Telegram Deeplink Enabled */
@@ -1357,6 +1359,8 @@ export interface components {
             email_required: boolean;
             /** Oauth */
             oauth: string[];
+            /** Password */
+            password: boolean;
             /** Telegram Deeplink */
             telegram_deeplink: boolean;
             /** Telegram Webapp */
@@ -6324,6 +6328,8 @@ export interface components {
             email_required?: boolean | null;
             /** Google Enabled */
             google_enabled?: boolean | null;
+            /** Password Enabled */
+            password_enabled?: boolean | null;
             /** Restrict Email Domains */
             restrict_email_domains?: boolean | null;
             /** Telegram Deeplink Enabled */

@@ -20,6 +20,7 @@ class CabinetMethodsResponse(ResponseModel):
     telegram_webapp: bool
     telegram_deeplink: bool
     email: bool
+    password: bool
     oauth: list[str]
     allowed_email_domains: Optional[list[str]]
     captcha: Optional[CaptchaWidgetResponse]

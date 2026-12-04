@@ -354,6 +354,7 @@ class CabinetAuthSettingsResponse(ResponseModel):
     google_enabled: bool
     yandex_enabled: bool
     email_enabled: bool
+    password_enabled: bool
     restrict_email_domains: bool
     allowed_email_domains: list[str]
     email_required: bool
@@ -370,6 +371,7 @@ class UpdateCabinetAuthSettingsRequest(BaseModel):
     google_enabled: Optional[bool] = None
     yandex_enabled: Optional[bool] = None
     email_enabled: Optional[bool] = None
+    password_enabled: Optional[bool] = None
     restrict_email_domains: Optional[bool] = None
     allowed_email_domains: Optional[list[str]] = None
     email_required: Optional[bool] = None

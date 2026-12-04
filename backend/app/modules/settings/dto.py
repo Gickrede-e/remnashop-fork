@@ -454,6 +454,7 @@ class CabinetAuthSettingsDto(BaseDto, TimestampMixin):
     google_enabled: bool = False
     yandex_enabled: bool = False
     email_enabled: bool = False
+    password_enabled: bool = False
     restrict_email_domains: bool = True
     allowed_email_domains: list[str] = Field(
         default_factory=lambda: list(DEFAULT_ALLOWED_EMAIL_DOMAINS)
@@ -473,6 +474,7 @@ class CabinetAuthSettingsDto(BaseDto, TimestampMixin):
         return (
             self.telegram_deeplink_enabled
             or self.email_enabled
+            or self.password_enabled
             or self.telegram_oauth_enabled
             or self.google_enabled
             or self.yandex_enabled
@@ -496,6 +498,7 @@ class UpdateCabinetAuthSettingsDto:
     google_enabled: Optional[bool] = None
     yandex_enabled: Optional[bool] = None
     email_enabled: Optional[bool] = None
+    password_enabled: Optional[bool] = None
     restrict_email_domains: Optional[bool] = None
     allowed_email_domains: Optional[list[str]] = None
     email_required: Optional[bool] = None

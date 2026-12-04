@@ -4177,6 +4177,10 @@
             "title": "Is Captcha Configured",
             "type": "boolean"
           },
+          "password_enabled": {
+            "title": "Password Enabled",
+            "type": "boolean"
+          },
           "restrict_email_domains": {
             "title": "Restrict Email Domains",
             "type": "boolean"
@@ -4205,6 +4209,7 @@
           "google_enabled",
           "yandex_enabled",
           "email_enabled",
+          "password_enabled",
           "restrict_email_domains",
           "allowed_email_domains",
           "email_required",
@@ -4297,6 +4302,10 @@
             "title": "Oauth",
             "type": "array"
           },
+          "password": {
+            "title": "Password",
+            "type": "boolean"
+          },
           "telegram_deeplink": {
             "title": "Telegram Deeplink",
             "type": "boolean"
@@ -4310,6 +4319,7 @@
           "telegram_webapp",
           "telegram_deeplink",
           "email",
+          "password",
           "oauth",
           "allowed_email_domains",
           "captcha",
@@ -20953,6 +20963,17 @@
               }
             ],
             "title": "Google Enabled"
+          },
+          "password_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password Enabled"
           },
           "restrict_email_domains": {
             "anyOf": [
