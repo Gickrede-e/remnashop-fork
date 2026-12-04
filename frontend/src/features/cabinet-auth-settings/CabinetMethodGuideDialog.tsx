@@ -9,6 +9,7 @@ export type GuideMethod =
   | "google"
   | "yandex"
   | "email"
+  | "password"
   | "captcha";
 
 interface GuideSection {
